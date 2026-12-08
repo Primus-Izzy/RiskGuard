@@ -15,12 +15,12 @@ function onInstall(e) {
  */
 function onOpen() {
   SpreadsheetApp.getUi()
-    .createAddonMenu('RiskGuard')
+    .createAddonMenu()
     .addItem('Open Risk Manager', 'openSidebar')
     .addSeparator()
     .addItem('Setup Risk Register', 'setupRiskRegister')
-    .addItem('Generate Risk Report', 'generateRiskReport')
-    .addItem('Update Risk Scores', 'updateRiskScores')
+    .addItem('Generate Risk Report', 'generateRiskReportFromMenu')
+    .addItem('Update Risk Scores', 'updateRiskScoresFromMenu')
     .addItem('Help', 'showHelp')
     .addToUi();
 }
@@ -60,14 +60,23 @@ function setupRiskRegister() {
   try {
     const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
 
+    const confirmation = confirmDestructiveSetup_(spreadsheet,
+      ['Risk Register', 'Mitigation Actions', 'Risk Categories']);
+    if (!confirmation.proceed) {
+      return { success: false, cancelled: true, error: confirmation.message, message: confirmation.message };
+    }
+
     setupRisksSheet(spreadsheet);
     setupMitigationActionsSheet(spreadsheet);
     setupRiskCategoriesSheet(spreadsheet);
     setupRiskDashboardSheet(spreadsheet);
 
-    SpreadsheetApp.getUi().alert('Setup Complete',
-      'Risk management system ready! Start identifying and tracking project risks.',
-      SpreadsheetApp.getUi().ButtonSet.OK);
+    const ui = getUiSafe_();
+    if (ui) {
+      ui.alert('Setup Complete',
+        'Risk management system ready! Start identifying and tracking project risks.',
+        ui.ButtonSet.OK);
+    }
 
     return { success: true, message: 'Risk register setup completed' };
   } catch (error) {
@@ -296,13 +305,13 @@ function setupRiskDashboardSheet(spreadsheet) {
   ];
 
   const summaryFormulas = [
-    '=COUNTA(Risk Register!A:A)-1',
-    '=COUNTIF(Risk Register!I:I,"Active")',
-    '=COUNTIF(Risk Register!G:G,"Critical")',
-    '=COUNTIF(Risk Register!G:G,"High")',
-    '=COUNTIF(Risk Register!G:G,"Medium")',
-    '=COUNTIF(Risk Register!G:G,"Low")',
-    '=COUNTIF(Risk Register!I:I,"Closed")'
+    '=COUNTA(\'Risk Register\'!A:A)-1',
+    '=COUNTIF(\'Risk Register\'!I:I,"Active")',
+    '=COUNTIF(\'Risk Register\'!G:G,"Critical")',
+    '=COUNTIF(\'Risk Register\'!G:G,"High")',
+    '=COUNTIF(\'Risk Register\'!G:G,"Medium")',
+    '=COUNTIF(\'Risk Register\'!G:G,"Low")',
+    '=COUNTIF(\'Risk Register\'!I:I,"Closed")'
   ];
 
   sheet.getRange(4, 1, summaryLabels.length, 1).setValues(summaryLabels.map(label => [label]));
@@ -314,12 +323,12 @@ function setupRiskDashboardSheet(spreadsheet) {
 
   const categoryLabels = ['Technical:', 'Resource:', 'Financial:', 'Schedule:', 'Quality:', 'External:'];
   const categoryFormulas = [
-    '=COUNTIF(Risk Register!C:C,"Technical")',
-    '=COUNTIF(Risk Register!C:C,"Resource")',
-    '=COUNTIF(Risk Register!C:C,"Financial")',
-    '=COUNTIF(Risk Register!C:C,"Schedule")',
-    '=COUNTIF(Risk Register!C:C,"Quality")',
-    '=COUNTIF(Risk Register!C:C,"External")'
+    '=COUNTIF(\'Risk Register\'!C:C,"Technical")',
+    '=COUNTIF(\'Risk Register\'!C:C,"Resource")',
+    '=COUNTIF(\'Risk Register\'!C:C,"Financial")',
+    '=COUNTIF(\'Risk Register\'!C:C,"Schedule")',
+    '=COUNTIF(\'Risk Register\'!C:C,"Quality")',
+    '=COUNTIF(\'Risk Register\'!C:C,"External")'
   ];
 
   sheet.getRange(13, 1, categoryLabels.length, 1).setValues(categoryLabels.map(label => [label]));
@@ -337,10 +346,10 @@ function setupRiskDashboardSheet(spreadsheet) {
   ];
 
   const progressFormulas = [
-    '=COUNTA(Mitigation Actions!A:A)-1',
-    '=COUNTIF(Mitigation Actions!F:F,"Completed")',
-    '=COUNTIF(Mitigation Actions!F:F,"In Progress")',
-    '=SUMPRODUCT((Mitigation Actions!E:E<TODAY())*(Mitigation Actions!F:F<>"Completed")*(Mitigation Actions!A:A<>""))'
+    '=COUNTA(\'Mitigation Actions\'!A:A)-1',
+    '=COUNTIF(\'Mitigation Actions\'!F:F,"Completed")',
+    '=COUNTIF(\'Mitigation Actions\'!F:F,"In Progress")',
+    '=SUMPRODUCT((\'Mitigation Actions\'!E:E<TODAY())*(\'Mitigation Actions\'!F:F<>"Completed")*(\'Mitigation Actions\'!A:A<>""))'
   ];
 
   sheet.getRange(21, 1, progressLabels.length, 1).setValues(progressLabels.map(label => [label]));
@@ -361,7 +370,7 @@ function createRisk(riskData) {
       return { success: false, error: 'Risk Register sheet not found. Please setup risk register first.' };
     }
 
-    const riskId = generateRiskId();
+    const riskId = generateRiskId(sheet);
     const riskScore = riskData.impact * riskData.likelihood;
     const riskLevel = calculateRiskLevel(riskScore);
 
@@ -381,7 +390,7 @@ function createRisk(riskData) {
       new Date()
     ];
 
-    sheet.appendRow(riskRecord);
+    sheet.appendRow(sanitizeRowValues_(riskRecord));
 
     return { success: true, riskId: riskId, message: `Risk "${riskId}" created successfully` };
 
@@ -466,7 +475,7 @@ function createMitigationAction(actionData) {
       return { success: false, error: 'Mitigation Actions sheet not found. Please setup risk register first.' };
     }
 
-    const actionId = generateActionId();
+    const actionId = generateActionId(sheet);
 
     const actionRecord = [
       actionId,
@@ -621,7 +630,7 @@ function generateRiskReport() {
     const report = {
       summary: analysisResult.analysis,
       topRisks: topRisks,
-      overdueMitigations: await getOverdueMitigations(),
+      overdueMitigations: getOverdueMitigations(),
       generatedAt: new Date()
     };
 
@@ -681,12 +690,102 @@ function updateRiskScores() {
 /**
  * Helper functions
  */
-function generateRiskId() {
-  return `RSK${String(Math.floor(Math.random() * 1000)).padStart(3, '0')}`;
+
+/**
+ * Returns the spreadsheet UI, or null when there is no UI context
+ * (installable triggers, API executions). Callers must treat null as
+ * "cannot ask the user".
+ */
+function getUiSafe_() {
+  try {
+    return SpreadsheetApp.getUi();
+  } catch (e) {
+    return null;
+  }
 }
 
-function generateActionId() {
-  return `ACT${String(Math.floor(Math.random() * 1000)).padStart(3, '0')}`;
+/**
+ * Guards setup routines that rebuild sheets from scratch.
+ * Returns { proceed: boolean, message: string }. Setup is silent on first
+ * run (nothing to lose). When sheets already hold data the user must
+ * confirm; without a UI context we never destroy data.
+ */
+function confirmDestructiveSetup_(spreadsheet, sheetNames) {
+  const populated = [];
+
+  sheetNames.forEach(function(name) {
+    const sheet = spreadsheet.getSheetByName(name);
+    if (!sheet) return;
+    const rows = sheet.getLastRow() - 1;
+    if (rows > 0) {
+      populated.push('• ' + name + ' — ' + rows + ' row' + (rows === 1 ? '' : 's'));
+    }
+  });
+
+  if (populated.length === 0) {
+    return { proceed: true, message: '' };
+  }
+
+  const ui = getUiSafe_();
+  if (!ui) {
+    return {
+      proceed: false,
+      message: 'Setup aborted: existing data was found and there is no UI ' +
+        'available to confirm erasing it. Run Setup from the RiskGuard menu.'
+    };
+  }
+
+  const response = ui.alert('Existing data will be erased',
+    'Setup rebuilds these sheets from scratch. The following data will be ' +
+    'permanently erased and replaced with sample rows:\n\n' +
+    populated.join('\n') +
+    '\n\nThis cannot be undone. Continue?',
+    ui.ButtonSet.YES_NO);
+
+  if (response !== ui.Button.YES) {
+    return { proceed: false, message: 'Setup cancelled. No data was changed.' };
+  }
+
+  return { proceed: true, message: '' };
+}
+
+/**
+ * Returns the next sequential record ID for a sheet.
+ * Takes the highest suffix already present in the ID column and the highest
+ * ever issued (persisted in document properties), then adds one — so an ID
+ * is never reused, even after rows are deleted.
+ */
+function nextRecordId_(sheet, prefix, padding) {
+  let max = 0;
+
+  if (sheet && sheet.getLastRow() > 1) {
+    const values = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getValues();
+    for (let i = 0; i < values.length; i++) {
+      const id = String(values[i][0] || '');
+      if (id.indexOf(prefix) === 0) {
+        const n = parseInt(id.substring(prefix.length), 10);
+        if (!isNaN(n) && n > max) max = n;
+      }
+    }
+  }
+
+  const props = PropertiesService.getDocumentProperties();
+  const key = 'RISKGUARD_SEQ_' + prefix;
+  const issued = parseInt(props.getProperty(key) || '0', 10);
+  if (!isNaN(issued) && issued > max) max = issued;
+
+  const next = max + 1;
+  props.setProperty(key, String(next));
+
+  return prefix + String(next).padStart(padding, '0');
+}
+
+function generateRiskId(sheet) {
+  return nextRecordId_(sheet, 'RSK', 3);
+}
+
+function generateActionId(sheet) {
+  return nextRecordId_(sheet, 'ACT', 3);
 }
 
 function calculateRiskLevel(score) {
@@ -711,4 +810,102 @@ function generateRiskReportMenu() {
  */
 function include(filename) {
   return HtmlService.createHtmlOutputFromFile(filename).getContent();
+}
+
+/**
+ * Menu wrapper for generateRiskReport.
+ *
+ * generateRiskReport is a sidebar API function: it hands a result object back to
+ * google.script.run. Wired straight to a menu item that object went nowhere,
+ * so clicking "Generate Risk Report" did nothing the user could see, including
+ * when it failed. This reports the outcome either way.
+ */
+function generateRiskReportFromMenu() {
+  var ui = SpreadsheetApp.getUi();
+  var result;
+
+  try {
+    result = generateRiskReport();
+  } catch (error) {
+    ui.alert('Generate Risk Report', 'That did not finish: ' + (error && error.message ? error.message : error), ui.ButtonSet.OK);
+    return;
+  }
+
+  // A declined confirmation is the user's own answer, not something to report back at them.
+  if (result && result.cancelled) return;
+
+  if (result && result.success === false) {
+    ui.alert('Generate Risk Report', String(result.error || result.message || 'That did not complete.'), ui.ButtonSet.OK);
+    return;
+  }
+
+  var note = result && (result.message || result.summary);
+  ui.alert('Generate Risk Report', String(note || 'Done.'), ui.ButtonSet.OK);
+}
+
+/**
+ * Menu wrapper for updateRiskScores.
+ *
+ * updateRiskScores is a sidebar API function: it hands a result object back to
+ * google.script.run. Wired straight to a menu item that object went nowhere,
+ * so clicking "Update Risk Scores" did nothing the user could see, including
+ * when it failed. This reports the outcome either way.
+ */
+function updateRiskScoresFromMenu() {
+  var ui = SpreadsheetApp.getUi();
+  var result;
+
+  try {
+    result = updateRiskScores();
+  } catch (error) {
+    ui.alert('Update Risk Scores', 'That did not finish: ' + (error && error.message ? error.message : error), ui.ButtonSet.OK);
+    return;
+  }
+
+  // A declined confirmation is the user's own answer, not something to report back at them.
+  if (result && result.cancelled) return;
+
+  if (result && result.success === false) {
+    ui.alert('Update Risk Scores', String(result.error || result.message || 'That did not complete.'), ui.ButtonSet.OK);
+    return;
+  }
+
+  var note = result && (result.message || result.summary);
+  ui.alert('Update Risk Scores', String(note || 'Done.'), ui.ButtonSet.OK);
+}
+
+/**
+ * Neutralises spreadsheet formula injection on the way into a cell.
+ *
+ * A cell whose value starts with = + - or @ is a formula, not text. Anything
+ * that reached this add-on from outside — something typed into a form, pasted
+ * from a spreadsheet, imported from a file — would otherwise be written as a
+ * LIVE formula: =IMPORTXML(...) can post a neighbouring cell to another site,
+ * and =HYPERLINK(...) puts a link in the sheet that its owner never wrote.
+ *
+ * A leading apostrophe tells Sheets to store the value as literal text. The
+ * apostrophe is a formatting marker, not part of the value, so what the user
+ * typed is what they read back.
+ */
+function sanitizeCellValue_(value) {
+  if (typeof value !== 'string') {
+    return value;
+  }
+  // A plain number, signed or not, cannot be a formula. Left alone so "-2"
+  // stays a number rather than becoming text.
+  if (/^[+-]?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(value.trim())) {
+    return value;
+  }
+  // The formula parser ignores leading whitespace, so look past it.
+  if (/^\s*[=+\-@]/.test(value)) {
+    return "'" + value;
+  }
+  return value;
+}
+
+/**
+ * sanitizeCellValue_ across one row.
+ */
+function sanitizeRowValues_(row) {
+  return (row || []).map(sanitizeCellValue_);
 }
