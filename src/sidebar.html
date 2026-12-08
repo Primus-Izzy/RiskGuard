@@ -2,347 +2,20 @@
 <html>
 <head>
     <base target="_top">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 16px;
-            background-color: #f8f9fa;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .header h2 {
-            color: #d32f2f;
-            margin: 0;
-            font-size: 20px;
-        }
-
-        .tabs {
-            display: flex;
-            margin-bottom: 16px;
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        .tab {
-            flex: 1;
-            padding: 12px 8px;
-            background: #f8f9fa;
-            border: none;
-            cursor: pointer;
-            font-size: 13px;
-        }
-
-        .tab.active {
-            background: #d32f2f;
-            color: white;
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .section {
-            background: white;
-            padding: 16px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        .section-title {
-            font-weight: bold;
-            color: #d32f2f;
-            margin-bottom: 12px;
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-        }
-
-        .section-title .icon {
-            margin-right: 8px;
-        }
-
-        .metric-card {
-            background: #f8f9fa;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 8px;
-            text-align: center;
-        }
-
-        .metric-value {
-            font-size: 20px;
-            font-weight: bold;
-            color: #d32f2f;
-        }
-
-        .metric-label {
-            font-size: 12px;
-            color: #666;
-            margin-top: 4px;
-        }
-
-        .risk-item {
-            padding: 12px;
-            border: 1px solid #e0e0e0;
-            border-radius: 6px;
-            margin-bottom: 8px;
-            background: #fafafa;
-        }
-
-        .risk-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .risk-id {
-            font-weight: bold;
-            color: #d32f2f;
-            font-size: 14px;
-        }
-
-        .risk-level {
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        .risk-critical {
-            background: #ffcdd2;
-            color: #d32f2f;
-        }
-
-        .risk-high {
-            background: #ffe0b2;
-            color: #f57c00;
-        }
-
-        .risk-medium {
-            background: #fff9c4;
-            color: #f9a825;
-        }
-
-        .risk-low {
-            background: #dcedc8;
-            color: #689f38;
-        }
-
-        .status-badge {
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: bold;
-            margin-left: 4px;
-        }
-
-        .status-active {
-            background: #e3f2fd;
-            color: #1976d2;
-        }
-
-        .status-monitored {
-            background: #fff3e0;
-            color: #f57c00;
-        }
-
-        .status-closed {
-            background: #e8f5e8;
-            color: #4caf50;
-        }
-
-        .risk-details {
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 4px;
-        }
-
-        .risk-score {
-            display: inline-block;
-            padding: 4px 8px;
-            background: #f5f5f5;
-            border-radius: 4px;
-            font-weight: bold;
-            font-size: 12px;
-            margin-top: 4px;
-        }
-
-        .action-item {
-            padding: 10px;
-            border: 1px solid #e0e0e0;
-            border-radius: 4px;
-            margin-bottom: 6px;
-            background: white;
-            font-size: 13px;
-        }
-
-        .action-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 6px;
-        }
-
-        .action-id {
-            font-weight: bold;
-            color: #d32f2f;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 6px;
-            background: #e0e0e0;
-            border-radius: 3px;
-            margin-top: 6px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: #d32f2f;
-            transition: width 0.3s ease;
-        }
-
-        .overdue {
-            border-left: 3px solid #f44336;
-        }
-
-        .btn {
-            background: #d32f2f;
-            color: white;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            margin: 4px 2px;
-            width: 100%;
-        }
-
-        .btn:hover {
-            background: #b71c1c;
-        }
-
-        .btn-small {
-            width: auto;
-            padding: 6px 12px;
-            font-size: 12px;
-        }
-
-        .btn-secondary {
-            background: #666;
-        }
-
-        .btn-secondary:hover {
-            background: #555;
-        }
-
-        .form-group {
-            margin-bottom: 12px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 4px;
-            font-weight: bold;
-            font-size: 13px;
-        }
-
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 13px;
-            box-sizing: border-box;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 20px;
-            color: #666;
-        }
-
-        .success {
-            color: #28a745;
-            font-size: 13px;
-            margin-top: 8px;
-        }
-
-        .error {
-            color: #dc3545;
-            font-size: 13px;
-            margin-top: 8px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 16px;
-        }
-
-        .impact-scale {
-            font-size: 11px;
-            color: #666;
-            margin-top: 4px;
-        }
-
-        .heatmap-legend {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 8px;
-            font-size: 11px;
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .legend-color {
-            width: 12px;
-            height: 12px;
-            border-radius: 2px;
-        }
-    </style>
+    <?!= include('styles'); ?>
 </head>
 <body>
     <div class="header">
         <h2>🛡️ RiskGuard</h2>
-        <p style="margin: 8px 0 0 0; font-size: 13px; color: #666;">
-            Project risk identification & management
-        </p>
+        <p class="subtitle">Project risk identification &amp; management</p>
     </div>
 
     <!-- Tabs -->
     <div class="tabs">
-        <button class="tab active" onclick="showTab('dashboard')">Dashboard</button>
-        <button class="tab" onclick="showTab('risks')">Risks</button>
-        <button class="tab" onclick="showTab('create')">Add Risk</button>
-        <button class="tab" onclick="showTab('actions')">Actions</button>
+        <button class="tab active" onclick="showTab('dashboard', this)">Dashboard</button>
+        <button class="tab" onclick="showTab('risks', this)">Risks</button>
+        <button class="tab" onclick="showTab('create', this)">Add Risk</button>
+        <button class="tab" onclick="showTab('actions', this)">Actions</button>
     </div>
 
     <!-- Dashboard Tab -->
@@ -353,46 +26,53 @@
                 Risk Overview
             </div>
 
+            <div id="dashboardMessage"></div>
+
             <div class="stats-grid">
                 <div class="metric-card">
-                    <div class="metric-value" id="totalRisks">0</div>
+                    <div class="metric-value" id="totalRisks">–</div>
                     <div class="metric-label">Total Risks</div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-value" id="activeRisks">0</div>
+                    <div class="metric-value" id="activeRisks">–</div>
                     <div class="metric-label">Active Risks</div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-value" id="criticalRisks">0</div>
-                    <div class="metric-label">Critical Risks</div>
+                    <div class="metric-value" id="criticalRisks">–</div>
+                    <div class="metric-label">Critical (open)</div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-value" id="highRisks">0</div>
-                    <div class="metric-label">High Risks</div>
+                    <div class="metric-value" id="highRisks">–</div>
+                    <div class="metric-label">High (open)</div>
                 </div>
             </div>
+
+            <div class="subsection-title">Heat map: open risks by impact and likelihood</div>
+            <div id="heatMap"><div class="loading">Loading...</div></div>
 
             <div class="heatmap-legend">
                 <div class="legend-item">
                     <div class="legend-color risk-critical"></div>
-                    <span>Critical</span>
+                    <span>Critical (15-25)</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-color risk-high"></div>
-                    <span>High</span>
+                    <span>High (10-14)</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-color risk-medium"></div>
-                    <span>Medium</span>
+                    <span>Medium (5-9)</span>
                 </div>
                 <div class="legend-item">
                     <div class="legend-color risk-low"></div>
-                    <span>Low</span>
+                    <span>Low (1-4)</span>
                 </div>
             </div>
 
-            <button class="btn" onclick="generateReport()">Generate Risk Report</button>
-            <button class="btn btn-secondary" onclick="setupRegister()">Setup Risk Register</button>
+            <button class="btn" id="reportButton" onclick="generateReport()">Generate Risk Report</button>
+            <button class="btn btn-secondary" id="setupButton" onclick="setupRegister()">Setup Risk Register</button>
+            <div id="setupResult"></div>
+            <div id="reportResult"></div>
         </div>
     </div>
 
@@ -405,8 +85,9 @@
                 <button class="btn btn-small" onclick="loadRisks()" style="margin-left: auto;">Refresh</button>
             </div>
 
-            <div id="risksContainer" class="loading">
-                Loading risks...
+            <div id="riskStatusMessage"></div>
+            <div id="risksContainer">
+                <div class="loading">Loading risks...</div>
             </div>
         </div>
     </div>
@@ -420,7 +101,7 @@
             </div>
 
             <div class="form-group">
-                <label for="riskDescription">Risk Description:</label>
+                <label for="riskDescription">Risk Description: *</label>
                 <textarea id="riskDescription" rows="3" placeholder="Describe the potential risk..."></textarea>
             </div>
 
@@ -437,14 +118,14 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="riskOwner">Risk Owner:</label>
+                    <label for="riskOwner">Risk Owner: *</label>
                     <input type="text" id="riskOwner" placeholder="Who is responsible?">
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
-                    <label for="impactLevel">Impact Level (1-5):</label>
+                    <label for="impactLevel">Impact Level (1-5): *</label>
                     <select id="impactLevel">
                         <option value="">Select impact...</option>
                         <option value="1">1 - Very Low</option>
@@ -456,7 +137,7 @@
                     <div class="impact-scale">1=Minimal, 2=Minor, 3=Moderate, 4=Major, 5=Severe</div>
                 </div>
                 <div class="form-group">
-                    <label for="likelihood">Likelihood (1-5):</label>
+                    <label for="likelihood">Likelihood (1-5): *</label>
                     <select id="likelihood">
                         <option value="">Select likelihood...</option>
                         <option value="1">1 - Very Unlikely</option>
@@ -479,7 +160,7 @@
                 <input type="date" id="mitigationDate">
             </div>
 
-            <button class="btn" onclick="createRisk()">Add Risk</button>
+            <button class="btn" id="createRiskButton" onclick="createRisk()">Add Risk</button>
             <div id="createRiskResult"></div>
         </div>
     </div>
@@ -493,24 +174,24 @@
             </div>
 
             <div class="form-group">
-                <label for="actionRiskId">Risk ID:</label>
+                <label for="actionRiskId">Risk: *</label>
                 <select id="actionRiskId">
                     <option value="">Select risk...</option>
                 </select>
             </div>
 
             <div class="form-group">
-                <label for="actionDescription">Action Description:</label>
+                <label for="actionDescription">Action Description: *</label>
                 <textarea id="actionDescription" rows="3" placeholder="Describe the mitigation action..."></textarea>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
-                    <label for="actionAssignee">Assigned To:</label>
+                    <label for="actionAssignee">Assigned To: *</label>
                     <input type="text" id="actionAssignee" placeholder="Who will execute this action?">
                 </div>
                 <div class="form-group">
-                    <label for="actionDueDate">Due Date:</label>
+                    <label for="actionDueDate">Due Date: *</label>
                     <input type="date" id="actionDueDate">
                 </div>
             </div>
@@ -520,7 +201,7 @@
                 <input type="text" id="actionNotes" placeholder="Additional notes...">
             </div>
 
-            <button class="btn" onclick="createAction()">Create Action</button>
+            <button class="btn" id="createActionButton" onclick="createAction()">Create Action</button>
             <div id="createActionResult"></div>
         </div>
 
@@ -531,137 +212,192 @@
                 <button class="btn btn-small" onclick="loadActions()" style="margin-left: auto;">Refresh</button>
             </div>
 
-            <div id="actionsContainer" class="loading">
-                Loading actions...
+            <div id="actionStatusMessage"></div>
+            <div id="actionsContainer">
+                <div class="loading">Loading actions...</div>
             </div>
         </div>
     </div>
 
     <script>
+        const RISK_STATUSES = ['Active', 'Monitored', 'Closed', 'Realized'];
+        const ACTION_STATUSES = ['Not Started', 'In Progress', 'Completed', 'On Hold'];
+        const LEVEL_CLASSES = { Critical: 'risk-critical', High: 'risk-high', Medium: 'risk-medium', Low: 'risk-low' };
+        const STATUS_CLASSES = {
+            'Active': 'status-active',
+            'Monitored': 'status-monitored',
+            'Closed': 'status-closed',
+            'Realized': 'status-realized',
+            'Not Started': '',
+            'In Progress': 'status-in-progress',
+            'Completed': 'status-completed',
+            'On Hold': 'status-on-hold'
+        };
+
         let risks = [];
         let actions = [];
 
-        function escapeHtml(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-
-        // Encode a value for safe use inside an inline onclick='fn(decodeURIComponent("..."))' argument
-        function jsArg(v) { return encodeURIComponent(String(v == null ? '' : v)).replace(/'/g, '%27'); }
-
         // Initialize the sidebar
         document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('mitigationDate').value = localDateString(30);
+            document.getElementById('actionDueDate').value = localDateString(14);
+            loadCategories();
+            refreshAll();
+        });
+
+        function refreshAll() {
             loadDashboard();
             loadRisks();
             loadActions();
-
-            // Set default mitigation date to 30 days from now
-            const futureDate = new Date();
-            futureDate.setDate(futureDate.getDate() + 30);
-            document.getElementById('mitigationDate').value = futureDate.toISOString().split('T')[0];
-
-            // Set default action due date to 14 days from now
-            const actionDate = new Date();
-            actionDate.setDate(actionDate.getDate() + 14);
-            document.getElementById('actionDueDate').value = actionDate.toISOString().split('T')[0];
-        });
+        }
 
         // Tab management
-        function showTab(tabName) {
-            // Hide all tabs
-            const tabs = document.querySelectorAll('.tab-content');
-            tabs.forEach(tab => tab.classList.remove('active'));
+        function showTab(tabName, button) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(btn => btn.classList.remove('active'));
 
-            const tabButtons = document.querySelectorAll('.tab');
-            tabButtons.forEach(btn => btn.classList.remove('active'));
-
-            // Show selected tab
             document.getElementById(tabName + '-tab').classList.add('active');
-            event.target.classList.add('active');
+            if (button) button.classList.add('active');
 
-            if (tabName === 'risks') {
+            if (tabName === 'dashboard') {
+                loadDashboard();
+            } else if (tabName === 'risks') {
                 loadRisks();
             } else if (tabName === 'actions') {
+                loadRisks();
                 loadActions();
-                populateRiskSelect();
             }
         }
 
         // Load dashboard data
         function loadDashboard() {
+            setMetrics(null);
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        const analysis = result.analysis;
-                        document.getElementById('totalRisks').textContent = analysis.totalRisks;
-                        document.getElementById('activeRisks').textContent = analysis.activeRisks;
-                        document.getElementById('criticalRisks').textContent = analysis.criticalRisks;
-                        document.getElementById('highRisks').textContent = analysis.highRisks;
+                    if (!result || !result.success) {
+                        setMetrics(null, '0');
+                        renderHeatMap(null);
+                        setMessage('dashboardMessage', result ? result.error : 'No data was returned. Please try again.', 'error');
+                        return;
                     }
+                    setMessage('dashboardMessage', '');
+                    setMetrics(result.analysis);
+                    renderHeatMap(result.analysis.heatMap);
                 })
-                .withFailureHandler(console.error)
+                .withFailureHandler(function(error) {
+                    setMetrics(null, '0');
+                    renderHeatMap(null);
+                    setMessage('dashboardMessage', errorText(error), 'error');
+                })
                 .getRiskAnalysis();
+        }
+
+        function setMetrics(analysis, placeholder) {
+            const fields = ['totalRisks', 'activeRisks', 'criticalRisks', 'highRisks'];
+            fields.forEach(function(field) {
+                document.getElementById(field).textContent = analysis ? String(analysis[field]) : (placeholder || '–');
+            });
+        }
+
+        function riskLevel(score) {
+            if (score >= 15) return 'Critical';
+            if (score >= 10) return 'High';
+            if (score >= 5) return 'Medium';
+            return 'Low';
+        }
+
+        function renderHeatMap(matrix) {
+            const container = document.getElementById('heatMap');
+            if (!matrix) {
+                container.innerHTML = '<div class="empty">No risk data yet.</div>';
+                return;
+            }
+            let html = '<table class="heatmap"><tr><th title="Impact (rows) by likelihood (columns)">I \\ L</th>';
+            for (let likelihood = 1; likelihood <= 5; likelihood++) html += '<th>' + likelihood + '</th>';
+            html += '</tr>';
+            for (let impact = 5; impact >= 1; impact--) {
+                html += '<tr><th>' + impact + '</th>';
+                for (let likelihood = 1; likelihood <= 5; likelihood++) {
+                    const count = Number(matrix[impact - 1][likelihood - 1]) || 0;
+                    const score = impact * likelihood;
+                    const level = riskLevel(score);
+                    html += '<td class="' + LEVEL_CLASSES[level] + '" title="Impact ' + impact + ' x likelihood ' +
+                        likelihood + ' = ' + score + ' (' + level + '): ' + count + ' open risk(s)">' + (count || '') + '</td>';
+                }
+                html += '</tr>';
+            }
+            html += '</table><div class="heatmap-caption">Rows: impact (5 = severe). Columns: likelihood (5 = almost certain). Numbers are open risks.</div>';
+            container.innerHTML = html;
         }
 
         // Load risks
         function loadRisks() {
-            document.getElementById('risksContainer').innerHTML = '<div class="loading">Loading risks...</div>';
+            setMessage('risksContainer', 'Loading risks...', 'loading');
 
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        risks = result.risks;
-                        displayRisks(result.risks);
+                    if (!result || !result.success) {
+                        risks = [];
                         populateRiskSelect();
-                    } else {
-                        showError('risksContainer', result.error);
+                        setMessage('risksContainer', result ? result.error : 'No data was returned. Please try again.', 'error');
+                        return;
                     }
+                    risks = result.risks;
+                    displayRisks(result.risks);
+                    populateRiskSelect();
                 })
                 .withFailureHandler(function(error) {
-                    showError('risksContainer', error.toString());
+                    setMessage('risksContainer', errorText(error), 'error');
                 })
                 .getRisks();
+        }
+
+        function statusOptions(statuses, current) {
+            const list = statuses.indexOf(current) >= 0 || !current ? statuses : statuses.concat([current]);
+            return list.map(function(status) {
+                return '<option value="' + escapeHtml(status) + '"' + (status === current ? ' selected' : '') + '>' +
+                    escapeHtml(status) + '</option>';
+            }).join('');
         }
 
         function displayRisks(riskList) {
             const container = document.getElementById('risksContainer');
 
             if (riskList.length === 0) {
-                container.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">No risks yet. Add your first risk to get started.</div>';
+                container.innerHTML = '<div class="empty">No risks yet. Add your first risk on the Add Risk tab.</div>';
                 return;
             }
 
             let html = '';
-            riskList.forEach(risk => {
-                const riskLevel = risk['Risk Level'] || 'Low';
-                const riskScore = risk['Risk Score'] || 0;
-                const status = risk.Status || 'Active';
-
-                const levelClass = `risk-${riskLevel.toLowerCase()}`;
-                const statusClass = `status-${status.toLowerCase()}`;
-
+            riskList.forEach(function(risk) {
+                const levelBadge = risk.level
+                    ? '<span class="risk-level ' + (LEVEL_CLASSES[risk.level] || '') + '">' + escapeHtml(risk.level) + '</span>'
+                    : '';
                 html += `
                     <div class="risk-item">
                         <div class="risk-header">
                             <div>
-                                <span class="risk-id">${escapeHtml(risk['Risk ID'])}</span>
-                                <span class="risk-level ${escapeHtml(levelClass)}">${escapeHtml(riskLevel)}</span>
-                                <span class="status-badge ${escapeHtml(statusClass)}">${escapeHtml(status)}</span>
+                                <span class="risk-id">${escapeHtml(risk.id)}</span>
+                                ${levelBadge}
+                                <span class="status-badge ${escapeHtml(STATUS_CLASSES[risk.status] || '')}">${escapeHtml(risk.status)}</span>
                             </div>
-                            <div class="risk-score">Score: ${escapeHtml(riskScore)}</div>
+                            <div class="risk-score">Score: ${risk.score === null ? '–' : escapeHtml(risk.score)}</div>
                         </div>
-                        <div style="font-weight: bold; margin-bottom: 6px;">${escapeHtml(risk['Risk Description'])}</div>
+                        <div class="item-title">${escapeHtml(risk.description)}</div>
                         <div class="risk-details">
-                            <strong>Category:</strong> ${escapeHtml(risk.Category)}<br>
-                            <strong>Owner:</strong> ${escapeHtml(risk.Owner)}<br>
-                            <strong>Impact:</strong> ${escapeHtml(risk['Impact Level'])} | <strong>Likelihood:</strong> ${escapeHtml(risk.Likelihood)}
+                            <strong>Category:</strong> ${escapeHtml(risk.category || '–')}<br>
+                            <strong>Owner:</strong> ${escapeHtml(risk.owner || '–')}<br>
+                            <strong>Impact:</strong> ${escapeHtml(risk.impact === null ? '–' : risk.impact)} |
+                            <strong>Likelihood:</strong> ${escapeHtml(risk.likelihood === null ? '–' : risk.likelihood)}
+                            ${risk.dueDateDisplay ? '<br><strong>Target date:</strong> ' + escapeHtml(risk.dueDateDisplay) : ''}
                         </div>
-                        <div style="font-size: 12px; color: #666; margin-top: 6px;">
-                            <strong>Mitigation:</strong> ${escapeHtml(risk['Mitigation Strategy'] || 'Not specified')}
+                        <div class="muted" style="margin-top: 6px;">
+                            <strong>Mitigation:</strong> ${escapeHtml(risk.mitigation || 'Not specified')}
                         </div>
                         <div style="margin-top: 8px;">
-                            <select onchange="updateRiskStatus(decodeURIComponent('${jsArg(risk['Risk ID'])}'), this.value)" style="width: 100%; padding: 4px; font-size: 12px;">
-                                <option value="Active" ${status === 'Active' ? 'selected' : ''}>Active</option>
-                                <option value="Monitored" ${status === 'Monitored' ? 'selected' : ''}>Monitored</option>
-                                <option value="Closed" ${status === 'Closed' ? 'selected' : ''}>Closed</option>
-                                <option value="Realized" ${status === 'Realized' ? 'selected' : ''}>Realized</option>
+                            <select class="status-select" data-risk-id="${escapeHtml(risk.id)}" onchange="onRiskStatusChange(this)"
+                                    aria-label="Status of ${escapeHtml(risk.id)}">
+                                ${statusOptions(RISK_STATUSES, risk.status)}
                             </select>
                         </div>
                     </div>
@@ -673,89 +409,121 @@
 
         function populateRiskSelect() {
             const select = document.getElementById('actionRiskId');
-            select.innerHTML = '<option value="">Select risk...</option>';
+            const current = select.value;
+            select.innerHTML = '';
+            select.add(new Option(risks.length ? 'Select risk...' : 'No risks yet', ''));
 
-            risks.forEach(risk => {
-                const option = new Option(`${risk['Risk ID']} - ${risk['Risk Description'].substring(0, 50)}...`, risk['Risk ID']);
-                select.add(option);
+            risks.forEach(function(risk) {
+                const description = risk.description.length > 50 ? risk.description.substring(0, 50) + '...' : risk.description;
+                select.add(new Option(risk.id + ' - ' + description, risk.id));
             });
+            if (risks.some(function(risk) { return risk.id === current; })) select.value = current;
+        }
+
+        function loadCategories() {
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    if (!result || !result.success || !result.categories.length) return;
+                    const select = document.getElementById('riskCategory');
+                    const current = select.value;
+                    select.innerHTML = '';
+                    result.categories.forEach(function(name) {
+                        select.add(new Option(name, name));
+                    });
+                    if (result.categories.indexOf(current) >= 0) select.value = current;
+                })
+                .withFailureHandler(function(error) {
+                    setMessage('createRiskResult', 'Could not load the category list: ' + errorText(error), 'error');
+                })
+                .getRiskCategories();
         }
 
         // Create risk
         function createRisk() {
             const riskData = {
-                description: document.getElementById('riskDescription').value,
+                description: document.getElementById('riskDescription').value.trim(),
                 category: document.getElementById('riskCategory').value,
-                owner: document.getElementById('riskOwner').value,
-                impact: parseInt(document.getElementById('impactLevel').value),
-                likelihood: parseInt(document.getElementById('likelihood').value),
-                mitigationStrategy: document.getElementById('mitigationStrategy').value,
+                owner: document.getElementById('riskOwner').value.trim(),
+                impact: parseInt(document.getElementById('impactLevel').value, 10),
+                likelihood: parseInt(document.getElementById('likelihood').value, 10),
+                mitigationStrategy: document.getElementById('mitigationStrategy').value.trim(),
                 dueDate: document.getElementById('mitigationDate').value
             };
 
             // Validate required fields
             if (!riskData.description || !riskData.owner || !riskData.impact || !riskData.likelihood) {
-                showError('createRiskResult', 'Please fill in all required fields');
+                setMessage('createRiskResult', 'Please fill in the description, owner, impact and likelihood.', 'error');
                 return;
             }
 
-            document.getElementById('createRiskResult').innerHTML = '<div class="loading">Creating risk...</div>';
+            setBusy('createRiskButton', true, 'Adding...');
+            setMessage('createRiskResult', 'Adding risk...', 'loading');
 
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        showSuccess('createRiskResult', result.message);
-                        // Clear form
-                        document.getElementById('riskDescription').value = '';
-                        document.getElementById('riskOwner').value = '';
-                        document.getElementById('impactLevel').value = '';
-                        document.getElementById('likelihood').value = '';
-                        document.getElementById('mitigationStrategy').value = '';
-
-                        loadDashboard();
-                        loadRisks();
-                    } else {
-                        showError('createRiskResult', result.error);
+                    setBusy('createRiskButton', false);
+                    if (!result || !result.success) {
+                        setMessage('createRiskResult', result ? result.error : 'The risk could not be added.', 'error');
+                        return;
                     }
+                    flashMessage('createRiskResult', result.message, 'success');
+                    // Clear form
+                    document.getElementById('riskDescription').value = '';
+                    document.getElementById('riskOwner').value = '';
+                    document.getElementById('impactLevel').value = '';
+                    document.getElementById('likelihood').value = '';
+                    document.getElementById('mitigationStrategy').value = '';
+
+                    loadDashboard();
+                    loadRisks();
                 })
                 .withFailureHandler(function(error) {
-                    showError('createRiskResult', error.toString());
+                    setBusy('createRiskButton', false);
+                    setMessage('createRiskResult', errorText(error), 'error');
                 })
                 .createRisk(riskData);
         }
 
+        function onRiskStatusChange(select) {
+            updateRiskStatus(select.getAttribute('data-risk-id'), select.value);
+        }
+
         // Update risk status
         function updateRiskStatus(riskId, status) {
+            setMessage('riskStatusMessage', 'Saving...', 'loading');
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        loadDashboard();
+                    if (!result || !result.success) {
+                        setMessage('riskStatusMessage', 'Error updating status: ' + (result ? result.error : 'no response'), 'error');
                         loadRisks();
-                    } else {
-                        alert('Error updating status: ' + result.error);
+                        return;
                     }
+                    flashMessage('riskStatusMessage', result.message, 'success');
+                    loadDashboard();
+                    loadRisks();
                 })
                 .withFailureHandler(function(error) {
-                    alert('Error updating status: ' + error.toString());
+                    setMessage('riskStatusMessage', 'Error updating status: ' + errorText(error), 'error');
                 })
                 .updateRiskStatus(riskId, status);
         }
 
         // Load actions
         function loadActions() {
-            document.getElementById('actionsContainer').innerHTML = '<div class="loading">Loading actions...</div>';
+            setMessage('actionsContainer', 'Loading actions...', 'loading');
 
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        actions = result.actions;
-                        displayActions(result.actions);
-                    } else {
-                        showError('actionsContainer', result.error);
+                    if (!result || !result.success) {
+                        actions = [];
+                        setMessage('actionsContainer', result ? result.error : 'No data was returned. Please try again.', 'error');
+                        return;
                     }
+                    actions = result.actions;
+                    displayActions(result.actions);
                 })
                 .withFailureHandler(function(error) {
-                    showError('actionsContainer', error.toString());
+                    setMessage('actionsContainer', errorText(error), 'error');
                 })
                 .getMitigationActions();
         }
@@ -764,51 +532,45 @@
             const container = document.getElementById('actionsContainer');
 
             if (actionList.length === 0) {
-                container.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">No mitigation actions yet. Create actions to track risk mitigation progress.</div>';
+                container.innerHTML = '<div class="empty">No mitigation actions yet. Create actions to track risk mitigation progress.</div>';
                 return;
             }
 
             let html = '';
-            const today = new Date();
-
-            actionList.forEach(action => {
-                const dueDate = new Date(action['Due Date']);
-                const isOverdue = dueDate < today && action.Status !== 'Completed';
-                const progress = (action['Progress %'] || 0) * 100;
-
+            actionList.forEach(function(action) {
+                const progress = Math.max(0, Math.min(100, Number(action.progress) || 0));
                 html += `
-                    <div class="action-item ${isOverdue ? 'overdue' : ''}">
+                    <div class="action-item ${action.isOverdue ? 'overdue' : ''}">
                         <div class="action-header">
                             <div>
-                                <span class="action-id">${escapeHtml(action['Action ID'])}</span>
-                                <span style="font-size: 12px; color: #666;">→ ${escapeHtml(action['Risk ID'])}</span>
+                                <span class="action-id">${escapeHtml(action.id)}</span>
+                                <span class="muted">→ ${escapeHtml(action.riskId)}</span>
                             </div>
-                            <span class="status-badge">${escapeHtml(action.Status)}</span>
+                            <span class="status-badge ${escapeHtml(STATUS_CLASSES[action.status] || '')}">${escapeHtml(action.status)}</span>
                         </div>
-                        <div style="font-weight: bold; margin-bottom: 4px; font-size: 13px;">${escapeHtml(action['Action Description'])}</div>
+                        <div class="item-title" style="font-size: 13px;">${escapeHtml(action.description)}</div>
                         <div class="risk-details">
-                            <strong>Assigned To:</strong> ${escapeHtml(action['Assigned To'])}<br>
-                            <strong>Due Date:</strong> ${escapeHtml(new Date(action['Due Date']).toLocaleDateString())}
-                            ${action.Notes ? `<br><strong>Notes:</strong> ${escapeHtml(action.Notes)}` : ''}
+                            <strong>Assigned To:</strong> ${escapeHtml(action.assignedTo || '–')}<br>
+                            <strong>Due Date:</strong> ${escapeHtml(action.dueDateDisplay || 'Not set')}
+                            ${action.isOverdue ? '<span class="overdue-label">Overdue</span>' : ''}
+                            ${action.notes ? '<br><strong>Notes:</strong> ' + escapeHtml(action.notes) : ''}
                         </div>
                         <div style="margin-top: 6px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                                <span style="font-size: 12px; color: #666;">Progress</span>
-                                <span style="font-size: 12px; font-weight: bold;">${progress.toFixed(0)}%</span>
+                                <span class="muted">Progress</span>
+                                <span style="font-size: 12px; font-weight: bold;">${progress}%</span>
                             </div>
                             <div class="progress-bar">
                                 <div class="progress-fill" style="width: ${progress}%"></div>
                             </div>
                         </div>
-                        <div style="margin-top: 6px;">
-                            <input type="range" min="0" max="100" value="${Number(progress) || 0}"
-                                   onchange="updateActionProgress(decodeURIComponent('${jsArg(action['Action ID'])}'), this.value)"
-                                   style="width: 70%; margin-right: 8px;">
-                            <select onchange="updateActionStatus(decodeURIComponent('${jsArg(action['Action ID'])}'), this.value)" style="width: 25%; padding: 4px; font-size: 12px;">
-                                <option value="Not Started" ${action.Status === 'Not Started' ? 'selected' : ''}>Not Started</option>
-                                <option value="In Progress" ${action.Status === 'In Progress' ? 'selected' : ''}>In Progress</option>
-                                <option value="Completed" ${action.Status === 'Completed' ? 'selected' : ''}>Completed</option>
-                                <option value="On Hold" ${action.Status === 'On Hold' ? 'selected' : ''}>On Hold</option>
+                        <div class="action-controls">
+                            <input type="range" min="0" max="100" step="5" value="${progress}"
+                                   data-action-id="${escapeHtml(action.id)}" onchange="onActionProgressChange(this)"
+                                   aria-label="Progress of ${escapeHtml(action.id)}">
+                            <select data-action-id="${escapeHtml(action.id)}" onchange="onActionStatusChange(this)"
+                                    aria-label="Status of ${escapeHtml(action.id)}">
+                                ${statusOptions(ACTION_STATUSES, action.status)}
                             </select>
                         </div>
                     </div>
@@ -822,144 +584,194 @@
         function createAction() {
             const actionData = {
                 riskId: document.getElementById('actionRiskId').value,
-                description: document.getElementById('actionDescription').value,
-                assignedTo: document.getElementById('actionAssignee').value,
+                description: document.getElementById('actionDescription').value.trim(),
+                assignedTo: document.getElementById('actionAssignee').value.trim(),
                 dueDate: document.getElementById('actionDueDate').value,
-                notes: document.getElementById('actionNotes').value
+                notes: document.getElementById('actionNotes').value.trim()
             };
 
             // Validate required fields
             if (!actionData.riskId || !actionData.description || !actionData.assignedTo || !actionData.dueDate) {
-                showError('createActionResult', 'Please fill in all required fields');
+                setMessage('createActionResult', 'Please choose a risk and fill in the description, assignee and due date.', 'error');
                 return;
             }
 
-            document.getElementById('createActionResult').innerHTML = '<div class="loading">Creating action...</div>';
+            setBusy('createActionButton', true, 'Creating...');
+            setMessage('createActionResult', 'Creating action...', 'loading');
 
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        showSuccess('createActionResult', result.message);
-                        // Clear form
-                        document.getElementById('actionRiskId').value = '';
-                        document.getElementById('actionDescription').value = '';
-                        document.getElementById('actionAssignee').value = '';
-                        document.getElementById('actionNotes').value = '';
-
-                        loadActions();
-                    } else {
-                        showError('createActionResult', result.error);
+                    setBusy('createActionButton', false);
+                    if (!result || !result.success) {
+                        setMessage('createActionResult', result ? result.error : 'The action could not be created.', 'error');
+                        return;
                     }
+                    flashMessage('createActionResult', result.message, 'success');
+                    // Clear form
+                    document.getElementById('actionRiskId').value = '';
+                    document.getElementById('actionDescription').value = '';
+                    document.getElementById('actionAssignee').value = '';
+                    document.getElementById('actionNotes').value = '';
+
+                    loadActions();
+                    loadDashboard();
                 })
                 .withFailureHandler(function(error) {
-                    showError('createActionResult', error.toString());
+                    setBusy('createActionButton', false);
+                    setMessage('createActionResult', errorText(error), 'error');
                 })
                 .createMitigationAction(actionData);
         }
 
-        // Update action progress
-        function updateActionProgress(actionId, progress) {
-            const status = progress == 100 ? 'Completed' : progress > 0 ? 'In Progress' : 'Not Started';
-
-            google.script.run
-                .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        loadActions();
-                    } else {
-                        alert('Error updating progress: ' + result.error);
-                    }
-                })
-                .withFailureHandler(function(error) {
-                    alert('Error updating progress: ' + error.toString());
-                })
-                .updateActionProgress(actionId, parseInt(progress), status);
+        function onActionProgressChange(input) {
+            const progress = parseInt(input.value, 10) || 0;
+            const status = progress >= 100 ? 'Completed' : progress > 0 ? 'In Progress' : 'Not Started';
+            saveActionProgress(input.getAttribute('data-action-id'), progress, status);
         }
 
-        function updateActionStatus(actionId, status) {
-            const progress = status === 'Completed' ? 100 : status === 'In Progress' ? 50 : 0;
+        function onActionStatusChange(select) {
+            const status = select.value;
+            // Completed means 100% and Not Started means 0%; other statuses keep the current progress.
+            const progress = status === 'Completed' ? 100 : status === 'Not Started' ? 0 : null;
+            saveActionProgress(select.getAttribute('data-action-id'), progress, status);
+        }
 
+        // Update action progress and/or status
+        function saveActionProgress(actionId, progress, status) {
+            setMessage('actionStatusMessage', 'Saving...', 'loading');
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
+                    if (!result || !result.success) {
+                        setMessage('actionStatusMessage', 'Error updating the action: ' + (result ? result.error : 'no response'), 'error');
                         loadActions();
-                    } else {
-                        alert('Error updating status: ' + result.error);
+                        return;
                     }
+                    flashMessage('actionStatusMessage', result.message, 'success');
+                    loadActions();
+                    loadDashboard();
                 })
                 .withFailureHandler(function(error) {
-                    alert('Error updating status: ' + error.toString());
+                    setMessage('actionStatusMessage', 'Error updating the action: ' + errorText(error), 'error');
                 })
                 .updateActionProgress(actionId, progress, status);
         }
 
         // Generate report
         function generateReport() {
+            setBusy('reportButton', true, 'Generating...');
+            setMessage('reportResult', 'Generating the risk report...', 'loading');
+
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        const report = result.report;
-                        const summary = report.summary;
-
-                        let message = `Risk Analysis Report\n\n`;
-                        message += `Total Risks: ${summary.totalRisks}\n`;
-                        message += `Active Risks: ${summary.activeRisks}\n`;
-                        message += `Critical Risks: ${summary.criticalRisks}\n`;
-                        message += `High Risks: ${summary.highRisks}\n\n`;
-
-                        if (report.topRisks.length > 0) {
-                            message += `Top 5 Risks by Score:\n`;
-                            report.topRisks.slice(0, 5).forEach((risk, index) => {
-                                message += `${index + 1}. ${risk['Risk ID']} - Score: ${risk['Risk Score']}\n`;
-                            });
-                        }
-
-                        alert(message);
-                    } else {
-                        alert('Error generating report: ' + result.error);
+                    setBusy('reportButton', false);
+                    if (!result || !result.success) {
+                        setMessage('reportResult', 'Error generating report: ' + (result ? result.error : 'no response'), 'error');
+                        return;
                     }
+                    let html = '<div class="report-box"><div class="success" style="margin-top: 0;">' + escapeHtml(result.message) + '</div>' +
+                        '<div class="muted">Generated ' + escapeHtml(result.generatedAt) + '</div>';
+                    if (result.topRisks.length > 0) {
+                        html += '<div class="subsection-title">Top risks by score</div><ol class="report-list">';
+                        result.topRisks.slice(0, 5).forEach(function(risk) {
+                            html += '<li><strong>' + escapeHtml(risk.id) + '</strong> (score ' + escapeHtml(risk.score) + ', ' +
+                                escapeHtml(risk.level) + ') ' + escapeHtml(risk.description) + '</li>';
+                        });
+                        html += '</ol>';
+                    } else {
+                        html += '<div class="muted" style="margin-top: 6px;">No open risks with a score yet.</div>';
+                    }
+                    if (result.overdueActions.length > 0) {
+                        html += '<div class="subsection-title">Overdue actions</div><ol class="report-list">';
+                        result.overdueActions.slice(0, 5).forEach(function(action) {
+                            html += '<li><strong>' + escapeHtml(action.id) + '</strong> (' + escapeHtml(action.riskId) + ', due ' +
+                                escapeHtml(action.dueDateDisplay) + ') ' + escapeHtml(action.description) + '</li>';
+                        });
+                        html += '</ol>';
+                    }
+                    html += '</div>';
+                    document.getElementById('reportResult').innerHTML = html;
                 })
                 .withFailureHandler(function(error) {
-                    alert('Error generating report: ' + error.toString());
+                    setBusy('reportButton', false);
+                    setMessage('reportResult', 'Error generating report: ' + errorText(error), 'error');
                 })
                 .generateRiskReport();
         }
 
         // Setup register
         function setupRegister() {
+            setBusy('setupButton', true, 'Setting up...');
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        showSuccess('dashboard-tab', result.message);
-                        loadDashboard();
-                        loadRisks();
-                        loadActions();
-                    } else {
-                        showError('dashboard-tab', result.error);
+                    setBusy('setupButton', false);
+                    if (!result || !result.success) {
+                        setMessage('setupResult', result ? result.error : 'Setup did not return a result.', 'error');
+                        return;
                     }
+                    flashMessage('setupResult', result.message, 'success', 10000);
+                    loadCategories();
+                    refreshAll();
                 })
                 .withFailureHandler(function(error) {
-                    showError('dashboard-tab', error.toString());
+                    setBusy('setupButton', false);
+                    setMessage('setupResult', errorText(error), 'error');
                 })
                 .setupRiskRegister();
         }
 
         // Utility functions
-        function showSuccess(elementId, message) {
-            const element = document.getElementById(elementId);
-            const successDiv = document.createElement('div');
-            successDiv.className = 'success';
-            successDiv.textContent = message;
-            element.appendChild(successDiv);
-            setTimeout(() => successDiv.remove(), 3000);
+        function escapeHtml(value) {
+            return String(value === null || value === undefined ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
-        function showError(elementId, error) {
+        function errorText(error) {
+            if (!error) return 'Something went wrong. Please try again.';
+            return error.message || String(error);
+        }
+
+        function localDateString(daysFromToday) {
+            const date = new Date();
+            date.setDate(date.getDate() + daysFromToday);
+            const pad = number => String(number).padStart(2, '0');
+            return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+        }
+
+        // Replaces the element's content with one message (persistent until replaced).
+        function setMessage(elementId, text, type) {
             const element = document.getElementById(elementId);
-            const errorDiv = document.createElement('div');
-            errorDiv.className = 'error';
-            errorDiv.textContent = typeof error === 'string' ? error : error.message || error.toString();
-            element.appendChild(errorDiv);
-            setTimeout(() => errorDiv.remove(), 5000);
+            element.innerHTML = '';
+            if (!text) return;
+            const messageDiv = document.createElement('div');
+            messageDiv.className = type || 'muted';
+            messageDiv.textContent = text;
+            element.appendChild(messageDiv);
+        }
+
+        // Shows a message that disappears after a few seconds.
+        function flashMessage(elementId, text, type, milliseconds) {
+            setMessage(elementId, text, type);
+            const element = document.getElementById(elementId);
+            const shown = element.firstChild;
+            setTimeout(function() {
+                if (element.firstChild === shown) element.innerHTML = '';
+            }, milliseconds || 5000);
+        }
+
+        function setBusy(buttonId, busy, busyLabel) {
+            const button = document.getElementById(buttonId);
+            if (busy) {
+                button.setAttribute('data-label', button.textContent);
+                button.textContent = busyLabel;
+                button.disabled = true;
+            } else {
+                button.textContent = button.getAttribute('data-label') || button.textContent;
+                button.disabled = false;
+            }
         }
     </script>
 </body>

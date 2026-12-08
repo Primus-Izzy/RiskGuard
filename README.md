@@ -1,70 +1,96 @@
 # RiskGuard
 
-**Author:** [Isreal Oyarinde](https://github.com/Primus-Izzy)
+Keep a project risk register in Google Sheets: score risks by impact and likelihood, track mitigation actions, and generate a risk report.
 
-## 1. Summary
+**Author:** [Isreal Oyarinde](https://github.com/Primus-Izzy) · **Repository:** https://github.com/Primus-Izzy/RiskGuard · **Website:** https://primus-izzy.github.io/RiskGuard/
 
-RiskGuard is a Google Sheets add-on that helps project managers and teams proactively identify, assess, and mitigate project risks. It provides a structured framework for creating and managing a risk register, allowing for clear tracking of potential issues, their impact, likelihood, and mitigation strategies. This tool is essential for ensuring project success by minimizing unforeseen challenges.
+## Features
 
-## 2. Core Features
+- **Risk register setup**: one click creates four sheets: *Risk Register*, *Mitigation Actions*, *Risk Categories* and *Risk Dashboard*, with headers, dropdowns (impact, likelihood, status), date formats and colour-coded risk levels. A new register starts with three rows marked "(Example)". Running setup again only adds missing sheets and never overwrites your data.
+- **Risk scoring**: Risk Score = Impact (1-5) x Likelihood (1-5). The score sets the level: Critical (15-25), High (10-14), Medium (5-9), Low (1-4). Score and level are formulas, so they update when you edit Impact or Likelihood in the sheet.
+- **Sidebar (Risk Manager)**:
+  - *Dashboard*: total and active risks, open critical and high risks, and a 5 x 5 heat map of open risks by impact and likelihood.
+  - *Risks*: every risk with its score, level, owner and mitigation; change the status (Active, Monitored, Closed, Realized) from a dropdown.
+  - *Add Risk*: a form for new risks. IDs are sequential (RSK004, RSK005, ...) and never reused.
+  - *Actions*: create mitigation actions linked to a risk, update progress with a slider and change the status. Overdue actions (past their due date and not completed) are highlighted.
+- **Risk report**: writes a *Risk Report* sheet with a summary, risks by category, the heat map, the top 10 open risks by score and every overdue mitigation action.
+- **Update Risk Scores**: re-applies the score and level formulas to every risk (for example rows you typed straight into the sheet) and lists risks whose impact or likelihood is missing or outside 1-5.
+- **Live dashboard sheet**: formulas count risks by status and level, actions by status, overdue actions and risks per category.
+- **Custom categories**: the sidebar's category list comes from the first column of the *Risk Categories* sheet.
+- **Help** dialog with usage instructions.
 
-*   **Risk Register Management:**
-    *   Create and maintain a comprehensive risk register directly within a Google Sheet.
-    *   Columns for risk ID, description, category, impact, likelihood, risk score, mitigation plan, owner, and status.
-*   **Risk Assessment:**
-    *   Automated calculation of risk scores based on user-defined impact and likelihood scales.
-    *   Visual heatmaps to quickly identify high-priority risks.
-*   **Mitigation Tracking:**
-    *   Track the progress of risk mitigation activities.
-    *   Update risk status as mitigation plans are executed.
-*   **Reporting & Dashboards:**
-    *   Generate summary reports of top risks.
-    *   Create dashboards to visualize overall project risk exposure.
+Dates are shown and compared in the spreadsheet's time zone (File > Settings).
 
-## 3. Technical Stack
+## Install
 
-*   **Backend:** Google Apps Script.
-*   **Frontend:** A sidebar built with HTML Service for inputting risk details and displaying risk analysis.
-*   **Data Storage:** All risk register data will be stored in the user's Google Sheet.
+**Google Workspace Marketplace:** coming soon.
 
-## 4. Implementation Roadmap
+### Try it from source
 
-### Phase 1: Basic Risk Register (MVP)
-*   Implement the core functionality of creating and managing a risk register.
-*   Create a simple sidebar UI for adding and editing risks.
-*   Automate risk score calculation.
+**(a) Without any tools**
 
-### Phase 2: Risk Visualization
-*   Add visual heatmaps or charts to represent risk impact and likelihood.
+1. Create a new Google Sheets spreadsheet.
+2. Open **Extensions > Apps Script**.
+3. For each file in [`src/`](src/), create a file with the same name in the Apps Script editor and paste its contents: `Code.gs` (script file), and `sidebar.html`, `help.html` and `styles.html` (HTML files; enter the name without `.html`).
+4. Open **Project Settings**, tick **Show "appsscript.json" manifest file in editor**, then replace the contents of `appsscript.json` with [`src/appsscript.json`](src/appsscript.json).
+5. Save, then reload the spreadsheet. The RiskGuard menu appears under **Extensions**.
 
-### Phase 3: Mitigation Tracking & Alerts
-*   Implement features to track mitigation plan progress.
-*   Add alerts for overdue mitigation actions or escalating risks.
+**(b) With clasp**
 
-### Phase 4: Reporting & Integration
-*   Generate comprehensive risk reports.
-*   Explore integration with other project management tools or Google Workspace services.
+```bash
+npm install
+npm run deploy -- login     # sign in to Google once
+npm run deploy -- setup     # creates the Apps Script project and .clasp.json
+npm run deploy -- push      # uploads src/
+```
 
-## 5. Market and Competition
+Then, in the Apps Script editor (`npm run deploy -- open`), choose **Deploy > Test deployments > Install** and open a spreadsheet to try it.
 
-*   **Target Audience:** Project managers, program managers, and teams involved in project delivery.
-*   **Key Competitors:** Dedicated risk management software (often part of larger PPM suites). Many Google Sheets templates for risk registers exist.
-*   **Competitive Advantage:**
-    *   **Simplicity:** Provides a straightforward approach to risk management without the complexity of enterprise software.
-    *   **Integration:** Seamlessly integrated with Google Sheets, leveraging existing data.
-    *   **Cost-Effective:** A free alternative to paid risk management tools.
+## Usage
 
-## 6. Go-To-Market Strategy
+1. **Extensions > RiskGuard > Setup Risk Register.** The four sheets are created and the Risk Register opens. Delete the "(Example)" rows when you add your own risks.
+2. **Extensions > RiskGuard > Open Risk Manager** opens the sidebar.
+3. **Add a risk** on the *Add Risk* tab: description, category, owner, impact, likelihood, mitigation strategy and target date, then **Add Risk**.
+4. **Track risks** on the *Risks* tab: change a risk's status from its dropdown. Closed risks stay in the register but are left out of level counts, the heat map and the top risks.
+5. **Plan mitigation** on the *Actions* tab: choose a risk, describe the action, assign it and set a due date, then **Create Action**. Move the slider to record progress (100% marks it Completed) or pick a status.
+6. **Review** the *Dashboard* tab, or click **Generate Risk Report** (also in the menu) to write the *Risk Report* sheet. The report sheet is rebuilt each time, so do not edit it by hand. RiskGuard marks it with its title in cell A1 and refuses to overwrite an existing sheet with that name that it did not write.
+7. If you add or edit risks directly in the sheet, run **Extensions > RiskGuard > Update Risk Scores**.
+8. **Extensions > RiskGuard > Help** explains scoring and every command.
 
-*   **Positioning:** "Proactively manage project risks, right in Google Sheets."
-*   **Distribution:** Publish on the Google Workspace Marketplace.
-*   **Content:** Create tutorials on risk management best practices and how RiskGuard can help identify and mitigate project threats.
+## Permissions
 
-## 7. Technical Feasibility and Quotas
+| Scope | Why |
+|---|---|
+| `https://www.googleapis.com/auth/spreadsheets.currentonly` | Create and update the RiskGuard sheets (register, actions, categories, dashboard, report) in the spreadsheet where you use the add-on. It cannot open any other file. |
+| `https://www.googleapis.com/auth/script.container.ui` | Show the RiskGuard menu, the sidebar, the Help dialog and confirmation messages inside Google Sheets. |
 
-*   The application is technically feasible using Google Apps Script.
-*   **Quotas to consider:**
-    *   **Script runtime:** Processing very large risk registers could be slow.
-*   **Important Considerations:**
-    *   The effectiveness of the tool relies on the user's diligence in identifying and updating risks.
-    *   The user interface should be designed to be as clear and simple as possible.
+## Privacy
+
+RiskGuard reads and writes only the spreadsheet you use it in. All risk data stays in that spreadsheet in your Google account. RiskGuard stores two counters (the last risk and action ID numbers) in the spreadsheet's document properties so IDs are never reused. It does not call any external service, and it does not collect, send or share any data.
+
+## Development
+
+```bash
+npm install
+npm test          # static checks, runtime smoke tests and unit tests (node:test)
+npm run test:ui   # renders the sidebar and Help dialog in headless Chromium (needs: npx playwright install chromium)
+npm run check     # readable static-check report
+```
+
+Layout:
+
+- `src/` - the add-on: `Code.gs` (server), `sidebar.html`, `help.html`, `styles.html` (shared CSS), `appsscript.json`
+- `test/` - unit tests (`riskguard.test.mjs`) plus the generic static and smoke tests
+- `test-ui/` - browser test for the sidebar and dialog
+- `tools/` - static checker, Apps Script mock runtime, UI harness and clasp deploy helper
+- `specs/` - original design notes (they describe a much larger product than this add-on implements)
+
+See [TESTING.md](TESTING.md) for the test report and [CHANGELOG.md](CHANGELOG.md) for changes.
+
+## Contributing
+
+Issues and pull requests are welcome on GitHub: https://github.com/Primus-Izzy/RiskGuard. Please run `npm test` and `npm run test:ui` before opening a pull request.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

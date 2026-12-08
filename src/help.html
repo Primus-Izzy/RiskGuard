@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <base target="_top">
+    <?!= include('styles'); ?>
+</head>
+<body class="help">
+    <div class="section">
+        <h3>Getting started</h3>
+        <ol>
+            <li>Open <strong>Extensions &gt; RiskGuard &gt; Setup Risk Register</strong>. RiskGuard adds four sheets:
+                <em>Risk Register</em>, <em>Mitigation Actions</em>, <em>Risk Categories</em> and <em>Risk Dashboard</em>.
+                A new register starts with three rows marked "(Example)"; delete them when you add your own risks.</li>
+            <li>Open <strong>Extensions &gt; RiskGuard &gt; Open Risk Manager</strong> to add and track risks from the sidebar.</li>
+        </ol>
+        <p>Running Setup again only creates sheets that are missing. It never overwrites a sheet that already has data.</p>
+    </div>
+
+    <div class="section">
+        <h3>How risks are scored</h3>
+        <p>Each risk has an <strong>Impact Level</strong> and a <strong>Likelihood</strong> from 1 to 5.
+            <strong>Risk Score = Impact x Likelihood</strong> (1 to 25), and the score sets the <strong>Risk Level</strong>:</p>
+        <table>
+            <tr><th>Risk Level</th><th>Score</th></tr>
+            <tr><td><span class="risk-level risk-critical">Critical</span></td><td>15 - 25</td></tr>
+            <tr><td><span class="risk-level risk-high">High</span></td><td>10 - 14</td></tr>
+            <tr><td><span class="risk-level risk-medium">Medium</span></td><td>5 - 9</td></tr>
+            <tr><td><span class="risk-level risk-low">Low</span></td><td>1 - 4</td></tr>
+        </table>
+        <p>Score and level are formulas in the Risk Register, so they update as soon as you change Impact or Likelihood
+            in the sheet. If you type new rows straight into the sheet, run <strong>Update Risk Scores</strong> to add the
+            formulas to them. Rows without a Risk ID are ignored.</p>
+    </div>
+
+    <div class="section">
+        <h3>The sidebar</h3>
+        <ul>
+            <li><strong>Dashboard</strong>: totals, open critical and high risks, and a heat map of open risks by impact and likelihood.</li>
+            <li><strong>Risks</strong>: every risk in the register; change a risk's status (Active, Monitored, Closed, Realized) from its dropdown.</li>
+            <li><strong>Add Risk</strong>: description, category, owner, impact, likelihood, mitigation strategy and target date.
+                New risks get the next ID (RSK004, RSK005, ...).</li>
+            <li><strong>Actions</strong>: create mitigation actions for a risk, then move the progress slider or change the status.
+                Actions that are past their due date and not completed are marked <em>Overdue</em>.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>Menu commands</h3>
+        <ul>
+            <li><strong>Generate Risk Report</strong> writes a summary, risks by category, the heat map, the top 10 open risks
+                and all overdue actions to the <em>Risk Report</em> sheet. The sheet is rebuilt each time, so do not edit it by hand.</li>
+            <li><strong>Update Risk Scores</strong> re-applies the score and level formulas to every risk and lists risks whose
+                Impact Level or Likelihood is missing or outside 1 to 5.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>Tips</h3>
+        <ul>
+            <li>Edit the first column of the <em>Risk Categories</em> sheet to change the categories offered in the sidebar.</li>
+            <li>Dates follow the spreadsheet's time zone (File &gt; Settings).</li>
+            <li>Closed risks stay in the register for your records but are left out of level counts, the heat map and the top risks.</li>
+            <li>All data stays in this spreadsheet; RiskGuard does not send it anywhere.</li>
+        </ul>
+    </div>
+
+    <button class="btn" onclick="closeDialog()">Close</button>
+
+    <script>
+        function closeDialog() {
+            google.script.host.close();
+        }
+    </script>
+</body>
+</html>

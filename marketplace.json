@@ -1,0 +1,77 @@
+{
+  "name": "RiskGuard",
+  "tagline": "A project risk register in Google Sheets with scoring, actions and reports",
+  "shortDescription": "Set up a risk register, score risks by impact and likelihood, track mitigation actions and overdue work, and generate a risk report, all inside your spreadsheet.",
+  "description": "RiskGuard turns a Google Sheets spreadsheet into a project risk register. One click creates a Risk Register, a Mitigation Actions sheet, a Risk Categories sheet and a live Risk Dashboard, with dropdowns, date formats and colour-coded risk levels.\n\nEach risk is scored as Impact (1-5) x Likelihood (1-5). The score sets the level: Critical, High, Medium or Low. Scores are spreadsheet formulas, so they update as soon as you edit a risk in the sheet.\n\nThe Risk Manager sidebar shows totals and a heat map of open risks, lists every risk with a status dropdown, and has forms to add risks and mitigation actions. Move a slider to record an action's progress; actions past their due date are highlighted as overdue.\n\nGenerate Risk Report writes a report sheet with a summary, risks by category, the heat map, the top 10 open risks and all overdue actions. Update Risk Scores fixes rows you typed straight into the sheet and lists rows with invalid values.\n\nRiskGuard only works with the spreadsheet you open it in. Your data stays in that spreadsheet and is never sent anywhere.",
+  "category": "Task management",
+  "features": [
+    "One-click setup of a risk register, mitigation actions, categories and a live dashboard sheet",
+    "Risk score = impact x likelihood, with Critical/High/Medium/Low levels that update automatically",
+    "Sidebar dashboard with totals and a 5 x 5 heat map of open risks",
+    "Add risks and change their status from the sidebar",
+    "Mitigation actions linked to risks, with progress, status and overdue highlighting",
+    "Risk report sheet with top risks and overdue actions",
+    "Update Risk Scores for rows typed directly into the sheet",
+    "Custom risk categories from the Risk Categories sheet",
+    "Sequential IDs that are never reused",
+    "Setup and the risk report never overwrite a sheet that already holds your data"
+  ],
+  "howToUse": [
+    "Open a spreadsheet and choose Extensions > RiskGuard > Setup Risk Register.",
+    "Delete the example rows marked \"(Example)\" when you add your own risks.",
+    "Choose Extensions > RiskGuard > Open Risk Manager to open the sidebar.",
+    "Add risks on the Add Risk tab with an impact and likelihood from 1 to 5.",
+    "Track status on the Risks tab and create mitigation actions on the Actions tab.",
+    "Click Generate Risk Report to write the Risk Report sheet.",
+    "Run Update Risk Scores after typing risks directly into the sheet."
+  ],
+  "scopes": [
+    {
+      "scope": "https://www.googleapis.com/auth/script.container.ui",
+      "why": "Shows the RiskGuard menu, the Risk Manager sidebar, the Help dialog and result messages inside Google Sheets."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/spreadsheets.currentonly",
+      "why": "Creates and updates the RiskGuard sheets (risk register, mitigation actions, categories, dashboard and report) in the spreadsheet where the add-on is used, and reads them to show risks and actions in the sidebar. It cannot access any other file."
+    }
+  ],
+  "dataUse": [
+    "RiskGuard reads and writes only the spreadsheet in which you use it.",
+    "Risks, mitigation actions, categories and reports are stored in sheets of that spreadsheet in your Google account.",
+    "Two counters (the last risk and action ID numbers) are stored in the spreadsheet's document properties so IDs are never reused.",
+    "No data leaves Google: RiskGuard does not call any external service and does not collect analytics."
+  ],
+  "externalServices": [],
+  "keywords": [
+    "risk register",
+    "risk management",
+    "risk assessment",
+    "risk matrix",
+    "heat map",
+    "mitigation plan",
+    "project management",
+    "RAID log",
+    "issue tracking",
+    "Google Sheets add-on"
+  ],
+  "screenshot": {
+    "open": "openSidebar",
+    "setup": [
+      {
+        "fn": "createRisk",
+        "args": [
+          {
+            "description": "(Example) Key supplier misses delivery date",
+            "category": "Schedule",
+            "owner": "Ana Silva (Example)",
+            "impact": 4,
+            "likelihood": 3,
+            "mitigationStrategy": "Agree a second supplier",
+            "dueDate": ""
+          }
+        ]
+      }
+    ],
+    "sheet": "Risk Register"
+  }
+}
